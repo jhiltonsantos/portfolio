@@ -4,7 +4,7 @@
     class="relative min-h-dvh overflow-hidden md:h-dvh"
   >
     <div class="mx-auto flex min-h-dvh max-w-(--spacing-container-max) flex-col px-5 py-6 md:h-full md:min-h-0 md:px-16 md:py-6">
-      <UIGrid class="min-h-0 flex-1 md:grid-rows-[auto_auto_auto_minmax(0,1fr)_auto]">
+      <UIGrid class="min-h-0 flex-1 grid-rows-[auto_auto_1fr_auto_auto_auto] md:grid-rows-[auto_auto_auto_minmax(0,1fr)_auto]">
         <UILayoutHeader cta />
 
         <UIGridCell class="@container overflow-hidden">
@@ -25,7 +25,10 @@
           <HeroRoleCallout />
         </UIGridCell>
 
-        <UIGridCell :span="7">
+        <UIGridCell
+          :span="7"
+          data-reveal-card
+        >
           <p class="text-body-lg text-balance text-on-surface-variant 2xl:text-xl">
             {{ t('hero.bio') }}
           </p>
@@ -35,35 +38,39 @@
           :span="7"
           class="flex flex-col gap-6 md:flex-row md:items-end"
         >
-          <div class="flex flex-col gap-3">
+          <div class="hidden flex-col gap-3 md:flex">
             <div
               v-for="(row, index) in stackRows"
               :key="index"
-              class="flex gap-4"
+              data-reveal-card
             >
-              <UTooltip
-                v-for="tech in row"
-                :key="tech.name"
-                :text="tech.name"
-                :delay-duration="0"
-                :content="{ side: 'top' }"
-              >
-                <UIcon
-                  :name="tech.icon"
-                  class="size-6 cursor-default text-primary transition-transform duration-200 ease-out hover:scale-125"
-                />
-              </UTooltip>
+              <div class="flex gap-4">
+                <UTooltip
+                  v-for="tech in row"
+                  :key="tech.name"
+                  :text="tech.name"
+                  :delay-duration="0"
+                  :content="{ side: 'top' }"
+                >
+                  <span class="flex size-6 cursor-default text-primary transition-[scale,filter] duration-200 ease-out hover:scale-125 hover:drop-shadow-glow-primary">
+                    <UIcon
+                      :name="tech.icon"
+                      class="size-full"
+                    />
+                  </span>
+                </UTooltip>
+              </div>
             </div>
           </div>
 
           <button
             type="button"
-            class="-mx-4 -mb-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-colors hover:bg-primary-fixed focus-visible:outline-2 focus-visible:outline-primary md:mx-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
+            class="relative -m-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-[background-color,box-shadow] hover:z-10 hover:bg-primary-fixed hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary md:m-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
             @click="store.goToId('projetos')"
           >
             {{ t('hero.cta') }}
             <UIcon
-              name="i-lucide-arrow-up-right"
+              :name="uiIcons.arrowUpRight"
               class="size-5"
             />
           </button>
@@ -86,26 +93,28 @@
 const { t } = useI18n()
 const store = useNavigationStore()
 
+useCardsReveal('hero', { from: { x: -28, y: 28 }, replay: 'both' })
+
 const stackRows = [
   [
-    { name: 'JavaScript', icon: 'i-simple-icons-javascript' },
-    { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-    { name: 'React', icon: 'i-simple-icons-react' },
-    { name: 'Next.js', icon: 'i-simple-icons-nextdotjs' },
-    { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
-    { name: 'Nuxt', icon: 'i-simple-icons-nuxt' },
-    { name: 'Angular', icon: 'i-simple-icons-angular' },
-    { name: 'Node.js', icon: 'i-simple-icons-nodedotjs' }
+    icons.javascript,
+    icons.typescript,
+    icons.react,
+    icons.nextjs,
+    icons.vue,
+    icons.nuxt,
+    icons.angular,
+    icons.nodejs
   ],
   [
-    { name: 'Python', icon: 'i-simple-icons-python' },
-    { name: 'FastAPI', icon: 'i-simple-icons-fastapi' },
-    { name: 'Django', icon: 'i-simple-icons-django' },
-    { name: 'Java', icon: 'i-simple-icons-openjdk' },
-    { name: 'Kotlin', icon: 'i-simple-icons-kotlin' },
-    { name: 'Docker', icon: 'i-simple-icons-docker' },
-    { name: 'Kubernetes', icon: 'i-simple-icons-kubernetes' },
-    { name: 'AWS', icon: 'i-simple-icons-amazonwebservices' }
+    icons.python,
+    icons.fastapi,
+    icons.django,
+    icons.java,
+    icons.kotlin,
+    icons.docker,
+    icons.kubernetes,
+    icons.aws
   ]
 ]
 </script>

@@ -20,12 +20,11 @@
           </h2>
         </UIGridCell>
 
-        <!-- Each card row has 4 tracks (top · empty · title · description); cards span them with
-             subgrid so titles line up and the longest description sets the height. -->
         <ul class="col-span-12 flex flex-col md:grid md:min-h-0 md:grid-cols-12 md:grid-rows-[auto_1fr_auto_auto_auto_1fr_auto_auto]">
           <li
             v-for="experience in experiences"
-            :key="experience.role + experience.company"
+            :key="experience.company"
+            data-reveal-card
             class="flex md:contents"
           >
             <ExperienceCard
@@ -54,49 +53,28 @@ interface ExperienceMeta {
 
 const { t } = useI18n()
 useSectionHeaderReveal('experiencias')
+useCardsReveal('experiencias')
 
 const experienceMeta: ExperienceMeta[] = [
   {
     company: 'Grupo Portfolio',
     period: '2026 — Presente',
-    tags: [
-      { name: 'Kotlin', icon: 'i-simple-icons-kotlin' },
-      { name: 'Quarkus', icon: 'i-simple-icons-quarkus' },
-      { name: 'Angular', icon: 'i-simple-icons-angular' }
-    ]
+    tags: [icons.kotlin, icons.java, icons.quarkus, icons.angular, icons.oracle]
   },
   {
     company: 'Defsafe/Skill5',
     period: '2024 — 2026',
-    tags: [
-      { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
-      { name: 'Nuxt 3', icon: 'i-simple-icons-nuxt' },
-      { name: 'Node.js', icon: 'i-simple-icons-nodedotjs' },
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-      { name: 'AWS', icon: 'i-simple-icons-amazonwebservices' }
-    ]
+    tags: [icons.vue, icons.nuxt3, icons.nodejs, icons.typescript, icons.aws]
   },
   {
     company: 'Fido',
     period: '2023 — 2024',
-    tags: [
-      { name: 'React', icon: 'i-simple-icons-react' },
-      { name: 'React Native', icon: 'i-lucide-smartphone' },
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-      { name: 'Redux', icon: 'i-simple-icons-redux' }
-    ]
+    tags: [icons.react, icons.reactNative, icons.typescript, icons.redux]
   },
   {
     company: 'Instituto Dom Barreto',
     period: '2019 — 2023',
-    tags: [
-      { name: 'Python', icon: 'i-simple-icons-python' },
-      { name: 'Django REST', icon: 'i-simple-icons-django' },
-      { name: 'JavaScript', icon: 'i-simple-icons-javascript' },
-      { name: 'PostgreSQL', icon: 'i-simple-icons-postgresql' },
-      { name: 'HTML5', icon: 'i-simple-icons-html5' },
-      { name: 'CSS3', icon: 'i-simple-icons-css3' }
-    ]
+    tags: [icons.python, icons.djangoRest, icons.javascript, icons.postgresql, icons.html, icons.css]
   }
 ]
 

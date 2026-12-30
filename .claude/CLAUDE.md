@@ -60,6 +60,7 @@ app/
 ├── composables/
 │   ├── useFullpageScroll.ts        # Desktop: GSAP Observer → store → scrollTo; mobile: native scroll + section sync
 │   ├── usePrefersReducedMotion.ts  # prefersReducedMotion(): every GSAP animation checks it first
+│   ├── useCardsReveal.ts           # Replayed slide-up of a section's [data-reveal-card] cards
 │   └── useSectionHeaderReveal.ts   # One-shot reveal of a section's [data-reveal] header texts
 ├── stores/navigation.ts          # Pinia store: section list, currentIndex, isAnimating, goTo/next/prev
 ├── plugins/pinia.ts               # Manual Pinia install (see State Management)
@@ -216,8 +217,8 @@ The site follows a Universe-style grid of 1px-bordered cells (ADRs in `docs/adr/
 `docs/design-system/tokens.md`). When adding or changing UI:
 
 - **Layout**: compose sections from `<UIGrid>` / `<UIGridCell>` / `<UIGridLabel>`
-  (`app/components/UI/grid/`). Cells touch via `-ml-px -mt-px`; no rounded blocks, no `ring`/glow
-  shadows. Hero, Experience, Projects and Contact are `md:h-dvh` sections whose grid fills the
+  (`app/components/UI/grid/`). Cells touch via `-ml-px -mt-px`; no rounded blocks, no `ring`, and
+  no glow at rest (only on hover, see Hover glow). Hero, Experience, Projects and Contact are `md:h-dvh` sections whose grid fills the
   viewport (`grid-rows-[auto_minmax(0,1fr)]`), so every section has the same outer frame.
 - **Typography**: Mona Sans (text) and Mona Sans Mono (labels). Section eyebrows are mono lowercase
   `dev.*()` strings (identical in `pt`/`en`, not translated); titles/long text are translated.
@@ -226,7 +227,7 @@ The site follows a Universe-style grid of 1px-bordered cells (ADRs in `docs/adr/
   `border-outline-variant/60`, `text-primary`). Nuxt UI's `--ui-*` semantic variables are remapped
   to these tokens at the end of `variables.css`, so Nuxt UI components never show the default
   slate/blue; the tooltip is styled in `app.config.ts`.
-- **Tech icons** (stack/tags) are borderless `UIcon size-6 text-primary` wrapped in
+- **Tech icons** (stack/tags) are a borderless `UIcon` in a `size-6 text-primary` span, wrapped in
   `UTooltip :delay-duration="0" :content="{ side: 'top' }"` with `hover:scale-125`; no `UBadge`.
 - **Section header cells** (the `dev.*()` label + title) use `<UIGridCell patterned>`: a faint 24px
   grid drawn on `::before`, fading in from the left (same pattern as the hero's `scroll_down()` band
@@ -236,6 +237,15 @@ The site follows a Universe-style grid of 1px-bordered cells (ADRs in `docs/adr/
 - **Section header reveal**: mark the `dev.*()` label/title/intro with `data-reveal` and call
   `useSectionHeaderReveal('<section-id>')`; it plays once per page load (desktop: when the fullpage
   lands on the section; mobile: when the header scrolls into view).
+- **Cards reveal**: put `data-reveal-card` on each card's wrapper (its first child is what moves) and
+  call `useCardsReveal('<section-id>')`; it replays on every visit (desktop: staggered when the
+  fullpage lands on the section; mobile: card by card as each one scrolls into view).
+  Options: `from` (start offset) and `replay: 'both'` (mobile, for content at the top of the page).
+- **Hover glow**: everything with a hover state glows green. Boxes (cells, cards, filled buttons) use
+  `hover:shadow-glow-primary-strong` + `relative hover:z-10`; icons and text links use
+  `hover:drop-shadow-glow-primary` on an element *around* the `UIcon` (icons are CSS masks, which clip
+  their own filter). List `box-shadow`/`filter` in the transition, never `transform` or
+  `opacity` on an element GSAP moves.
 - **Motion**: guard any GSAP animation with `prefersReducedMotion()`
   (`app/composables/usePrefersReducedMotion.ts`).
 - **Responsive typography**: card titles/descriptions use

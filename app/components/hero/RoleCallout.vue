@@ -16,9 +16,11 @@
       <path d="M2 22 22 2M6 2h16v16" />
     </svg>
     <span class="inline-flex flex-col gap-1 text-lg font-medium uppercase tracking-widest md:text-xl lg:text-2xl">
+      <!-- Keyed by index: a key with the translated text would recreate the elements on a
+           locale switch and leave the running timeline animating the old ones. -->
       <span
         v-for="(role, index) in roles"
-        :key="role"
+        :key="index"
         ref="roleEls"
         :class="index === 0 ? 'text-on-surface' : index === 1 ? 'text-on-surface-variant' : 'text-outline'"
       >

@@ -1,7 +1,7 @@
 <template>
   <div
     class="-ml-px -mt-px border border-outline-variant/60 p-4 md:p-(--spacing-cell)"
-    :class="[spanClass, interactive && 'transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary', patterned && patternClass]"
+    :class="[spanClass, interactive && 'transition-[border-color,box-shadow] hover:border-primary hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary', patterned && patternClass]"
   >
     <slot />
   </div>

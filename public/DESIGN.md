@@ -165,7 +165,7 @@ The shape language is **Soft (0.25rem)**. This slight rounding provides a profes
 - **Project Navigation:** Implement a "Next Project" footer at the bottom of case studies that uses the `display-lg` typography for a bold, immersive transition.
 
 ## Layout & Grid
-The page is a grid of 1px-bordered cells (`outline-variant` at 60%), with square corners and no shadows or glows on blocks. Cells touch (`-ml-px -mt-px`) instead of using gaps; internal padding is `--spacing-cell` (24px, 16px on mobile). Section frames always span the full viewport height so the outer border is identical across Hero, Experience, Projects and Contact. Interactive cells turn their border `primary` on hover and show a `primary` focus outline.
+The page is a grid of 1px-bordered cells (`outline-variant` at 60%), with square corners and no shadows or glows on blocks at rest. Cells touch (`-ml-px -mt-px`) instead of using gaps; internal padding is `--spacing-cell` (24px, 16px on mobile). Section frames always span the full viewport height so the outer border is identical across Hero, Experience, Projects and Contact. Interactive cells turn their border `primary` and gain a soft `primary` glow on hover, and show a `primary` focus outline.
 
 Technology icons are borderless, `primary`-colored glyphs that scale up on hover and reveal their name in a tooltip. Links and buttons use lowercase labels.
 

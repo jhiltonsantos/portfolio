@@ -21,12 +21,17 @@
         </UIGridCell>
 
         <div class="col-span-12 flex flex-col md:grid md:min-h-0 md:grid-cols-3 md:grid-rows-[1fr_auto_auto_auto_auto_1fr]">
-          <ProjectsCard
+          <div
             v-for="project in projects"
             :key="project.title"
-            :project="project"
-            @select="openProject(project)"
-          />
+            data-reveal-card
+            class="md:contents"
+          >
+            <ProjectsCard
+              :project="project"
+              @select="openProject(project)"
+            />
+          </div>
         </div>
       </UIGrid>
     </div>
@@ -54,18 +59,12 @@ interface ProjectMeta {
 
 const { t, locale } = useI18n()
 useSectionHeaderReveal('projetos')
+useCardsReveal('projetos')
 
 const projectsMeta: ProjectMeta[] = [
   {
     title: 'Subscrip',
-    tags: [
-      { name: 'Next.js', icon: 'i-simple-icons-nextdotjs' },
-      { name: 'React', icon: 'i-simple-icons-react' },
-      { name: 'Node.js', icon: 'i-simple-icons-nodedotjs' },
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-      { name: 'Prisma ORM', icon: 'i-simple-icons-prisma' },
-      { name: 'GSAP', icon: 'i-simple-icons-gsap' }
-    ],
+    tags: [icons.nextjs, icons.react, icons.nodejs, icons.typescript, icons.prisma, icons.gsap],
     images: {
       pt: [
         '/image/projects/subscrip/pt/1.webp',
@@ -82,14 +81,7 @@ const projectsMeta: ProjectMeta[] = [
   },
   {
     title: 'Retriever',
-    tags: [
-      { name: 'FastAPI', icon: 'i-simple-icons-fastapi' },
-      { name: 'Python', icon: 'i-simple-icons-python' },
-      { name: 'LangChain', icon: 'i-simple-icons-langchain' },
-      { name: 'ChromaDB', icon: 'i-lucide-database' },
-      { name: 'Svelte', icon: 'i-simple-icons-svelte' },
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript' }
-    ],
+    tags: [icons.fastapi, icons.python, icons.langchain, icons.chromadb, icons.svelte, icons.typescript],
     images: [
       '/image/projects/retriever/1.webp',
       '/image/projects/retriever/2.webp',
@@ -101,12 +93,7 @@ const projectsMeta: ProjectMeta[] = [
   },
   {
     title: 'Acompanhar RA',
-    tags: [
-      { name: 'Unity3D', icon: 'i-simple-icons-unity' },
-      { name: 'C#', icon: 'i-simple-icons-csharp' },
-      { name: 'ARCore', icon: 'i-lucide-scan' },
-      { name: 'Android', icon: 'i-simple-icons-android' }
-    ],
+    tags: [icons.unity, icons.csharp, icons.arcore, icons.android],
     images: [
       '/image/projects/acompanhar/1.webp',
       '/image/projects/acompanhar/2.webp',
