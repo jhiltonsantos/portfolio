@@ -60,6 +60,7 @@ app/
 ├── composables/
 │   ├── useFullpageScroll.ts        # Desktop: GSAP Observer → store → scrollTo; mobile: native scroll + section sync
 │   ├── usePrefersReducedMotion.ts  # prefersReducedMotion(): every GSAP animation checks it first
+│   ├── useCardsReveal.ts           # Replayed slide-up of a section's [data-reveal-card] cards
 │   └── useSectionHeaderReveal.ts   # One-shot reveal of a section's [data-reveal] header texts
 ├── stores/navigation.ts          # Pinia store: section list, currentIndex, isAnimating, goTo/next/prev
 ├── plugins/pinia.ts               # Manual Pinia install (see State Management)
@@ -236,6 +237,9 @@ The site follows a Universe-style grid of 1px-bordered cells (ADRs in `docs/adr/
 - **Section header reveal**: mark the `dev.*()` label/title/intro with `data-reveal` and call
   `useSectionHeaderReveal('<section-id>')`; it plays once per page load (desktop: when the fullpage
   lands on the section; mobile: when the header scrolls into view).
+- **Cards reveal**: put `data-reveal-card` on each card's wrapper (its first child is what moves) and
+  call `useCardsReveal('<section-id>')`; it replays on every visit (desktop: staggered when the
+  fullpage lands on the section; mobile: card by card as each one scrolls into view).
 - **Motion**: guard any GSAP animation with `prefersReducedMotion()`
   (`app/composables/usePrefersReducedMotion.ts`).
 - **Responsive typography**: card titles/descriptions use
