@@ -2,7 +2,7 @@
   <UCard
     role="button"
     tabindex="0"
-    class="relative -ml-px -mt-px flex h-full cursor-pointer flex-col rounded-none md:row-span-6 md:grid md:grid-rows-subgrid border border-outline-variant/60 bg-transparent shadow-none ring-0 transition-colors hover:z-10 hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+    class="relative -ml-px -mt-px flex cursor-pointer flex-col rounded-none md:row-span-6 md:h-full md:grid md:grid-rows-subgrid border border-outline-variant/60 bg-transparent shadow-none ring-0 transition-colors hover:z-10 hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
     :ui="{ body: 'flex h-full flex-col gap-4 p-4 sm:p-4 md:row-span-6 md:grid md:grid-rows-subgrid md:p-(--spacing-cell) sm:md:p-(--spacing-cell)' }"
     @click="emit('select')"
     @keydown.enter="emit('select')"

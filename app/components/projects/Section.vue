@@ -21,12 +21,17 @@
         </UIGridCell>
 
         <div class="col-span-12 flex flex-col md:grid md:min-h-0 md:grid-cols-3 md:grid-rows-[1fr_auto_auto_auto_auto_1fr]">
-          <ProjectsCard
+          <div
             v-for="project in projects"
             :key="project.title"
-            :project="project"
-            @select="openProject(project)"
-          />
+            data-reveal-card
+            class="md:contents"
+          >
+            <ProjectsCard
+              :project="project"
+              @select="openProject(project)"
+            />
+          </div>
         </div>
       </UIGrid>
     </div>
@@ -54,6 +59,7 @@ interface ProjectMeta {
 
 const { t, locale } = useI18n()
 useSectionHeaderReveal('projetos')
+useCardsReveal('projetos')
 
 const projectsMeta: ProjectMeta[] = [
   {

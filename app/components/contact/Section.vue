@@ -50,7 +50,8 @@
         <ul class="col-span-12 flex min-h-0 flex-col md:col-span-8 md:grid md:grid-rows-5">
           <li
             v-for="contact in contacts"
-            :key="contact.label"
+            :key="contact.href"
+            data-reveal-card
             class="flex md:min-h-0"
           >
             <ContactCard :contact="contact" />
@@ -76,6 +77,7 @@ interface ContactEntry {
 
 const { t } = useI18n()
 useSectionHeaderReveal('contato')
+useCardsReveal('contato')
 
 const contacts = computed<ContactEntry[]>(() => [
   { label: t('contact.emailLabel'), value: 'jhilton930@gmail.com', href: 'mailto:jhilton930@gmail.com', icon: uiIcons.mail, external: false },
