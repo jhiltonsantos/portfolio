@@ -24,6 +24,7 @@
           <li
             v-for="experience in experiences"
             :key="experience.role + experience.company"
+            data-reveal-card
             class="flex md:contents"
           >
             <ExperienceCard
@@ -52,6 +53,7 @@ interface ExperienceMeta {
 
 const { t } = useI18n()
 useSectionHeaderReveal('experiencias')
+useCardsReveal('experiencias')
 
 const experienceMeta: ExperienceMeta[] = [
   {
