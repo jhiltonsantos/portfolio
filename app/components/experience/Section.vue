@@ -23,7 +23,7 @@
         <ul class="col-span-12 flex flex-col md:grid md:min-h-0 md:grid-cols-12 md:grid-rows-[auto_1fr_auto_auto_auto_1fr_auto_auto]">
           <li
             v-for="experience in experiences"
-            :key="experience.role + experience.company"
+            :key="experience.company"
             data-reveal-card
             class="flex md:contents"
           >

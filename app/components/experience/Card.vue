@@ -16,11 +16,13 @@
           :delay-duration="0"
           :content="{ side: 'top' }"
         >
-          <UIcon
-            :name="tag.icon"
-            :aria-label="tag.name"
-            class="size-6 cursor-default text-primary transition-transform duration-200 ease-out hover:scale-125"
-          />
+          <span class="flex size-6 cursor-default text-primary transition-[scale,filter] duration-200 ease-out hover:scale-125 hover:drop-shadow-glow-primary">
+            <UIcon
+              :name="tag.icon"
+              :aria-label="tag.name"
+              class="size-full"
+            />
+          </span>
         </UTooltip>
       </div>
     </div>

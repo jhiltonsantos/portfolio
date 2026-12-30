@@ -5,7 +5,7 @@
     :rel="contact.external ? 'noopener noreferrer' : undefined"
     variant="ghost"
     color="neutral"
-    class="relative -ml-px -mt-px h-full w-full min-w-0 flex-1 items-stretch justify-start rounded-none border border-outline-variant/60 p-0 font-normal lowercase text-on-surface transition-colors hover:z-10 hover:border-primary hover:bg-transparent hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+    class="relative -ml-px -mt-px h-full w-full min-w-0 flex-1 items-stretch justify-start rounded-none border border-outline-variant/60 p-0 font-normal lowercase text-on-surface transition-[color,border-color,box-shadow] hover:z-10 hover:border-primary hover:shadow-glow-primary-strong hover:bg-transparent hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
   >
     <slot name="contact-icon">
       <div class="grid h-full w-full min-w-0 grid-cols-[auto_1fr_auto] divide-x divide-outline-variant/60 md:grid-cols-[10rem_1fr_auto]">
@@ -31,7 +31,7 @@
             size="lg"
             square
             :ui="{ leadingIcon: 'size-5' }"
-            class="shrink-0 rounded bg-transparent text-on-surface-variant transition-all duration-200 ease-out hover:scale-125 hover:bg-transparent hover:text-primary focus-visible:outline-primary"
+            class="shrink-0 rounded bg-transparent text-on-surface-variant transition-all duration-200 ease-out hover:scale-125 hover:drop-shadow-glow-primary hover:bg-transparent hover:text-primary focus-visible:outline-primary"
             :aria-label="t('contact.copy')"
             @click.stop.prevent="copyValue(contact.value)"
           />

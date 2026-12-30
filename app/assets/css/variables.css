@@ -119,6 +119,7 @@
   /* Simulates a light-emitting interface on the primary accent */
   --shadow-glow-primary: 0 0 20px rgba(68, 246, 151, 0.2);
   --shadow-glow-primary-strong: 0 0 30px rgba(68, 246, 151, 0.3);
+  --drop-shadow-glow-primary: 0 0 8px rgba(68, 246, 151, 0.6);
 }
 
 /* Nuxt UI semantic tokens remapped to the design system so components

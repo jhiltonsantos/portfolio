@@ -48,7 +48,7 @@ export const uiIcons = {
   close: 'i-lucide:x',
   copy: 'i-lucide:copy',
   flagBr: 'i-flagpack:br',
-  flagUs: 'i-flagpack:us',
+  flagUk: 'i-flagpack:gb-ukm',
   image: 'i-lucide:image',
   mail: 'i-lucide:mail',
   menu: 'i-lucide:menu'

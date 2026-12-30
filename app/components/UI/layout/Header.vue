@@ -8,7 +8,7 @@
       v-for="link in desktopLinks"
       :key="link.to"
       :to="link.to"
-      class="hidden h-24 w-40 items-end p-4 text-body-md lowercase text-on-surface/80 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary md:flex"
+      class="hidden h-24 w-40 items-end p-4 text-body-md lowercase text-on-surface/80 transition-[color,filter] hover:text-primary hover:drop-shadow-glow-primary focus-visible:outline-2 focus-visible:outline-primary md:flex"
       @click.prevent="store.goToId(link.id)"
     >
       {{ link.label }}
@@ -24,7 +24,7 @@
         target="_blank"
         rel="noopener noreferrer"
         :aria-label="social.name"
-        class="flex size-6 items-center justify-center text-on-surface/80 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        class="flex size-6 items-center justify-center text-on-surface/80 transition-[color,filter] hover:text-primary hover:drop-shadow-glow-primary focus-visible:outline-2 focus-visible:outline-primary"
       >
         <UIcon
           :name="social.icon"
@@ -40,7 +40,7 @@
     <button
       v-if="cta"
       type="button"
-      class="hidden items-end justify-start gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-colors hover:bg-primary-fixed focus-visible:outline-2 focus-visible:outline-primary md:flex"
+      class="relative hidden items-end justify-start gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-[background-color,box-shadow] hover:z-10 hover:bg-primary-fixed hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary md:flex"
       @click="store.goToId('contato')"
     >
       {{ t('nav.contact') }}
@@ -62,7 +62,7 @@
           variant="ghost"
           :aria-label="t('nav.menu')"
           :ui="{ leadingIcon: 'size-5' }"
-          class="size-6 justify-center p-0 text-on-surface/80 hover:bg-transparent hover:text-primary"
+          class="size-6 justify-center p-0 text-on-surface/80 transition-[color,filter] hover:bg-transparent hover:text-primary hover:drop-shadow-glow-primary"
         />
 
         <template #language>

@@ -25,7 +25,10 @@
           <HeroRoleCallout />
         </UIGridCell>
 
-        <UIGridCell :span="7">
+        <UIGridCell
+          :span="7"
+          data-reveal-card
+        >
           <p class="text-body-lg text-balance text-on-surface-variant 2xl:text-xl">
             {{ t('hero.bio') }}
           </p>
@@ -39,26 +42,30 @@
             <div
               v-for="(row, index) in stackRows"
               :key="index"
-              class="flex gap-4"
+              data-reveal-card
             >
-              <UTooltip
-                v-for="tech in row"
-                :key="tech.name"
-                :text="tech.name"
-                :delay-duration="0"
-                :content="{ side: 'top' }"
-              >
-                <UIcon
-                  :name="tech.icon"
-                  class="size-6 cursor-default text-primary transition-transform duration-200 ease-out hover:scale-125"
-                />
-              </UTooltip>
+              <div class="flex gap-4">
+                <UTooltip
+                  v-for="tech in row"
+                  :key="tech.name"
+                  :text="tech.name"
+                  :delay-duration="0"
+                  :content="{ side: 'top' }"
+                >
+                  <span class="flex size-6 cursor-default text-primary transition-[scale,filter] duration-200 ease-out hover:scale-125 hover:drop-shadow-glow-primary">
+                    <UIcon
+                      :name="tech.icon"
+                      class="size-full"
+                    />
+                  </span>
+                </UTooltip>
+              </div>
             </div>
           </div>
 
           <button
             type="button"
-            class="-mx-4 -mb-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-colors hover:bg-primary-fixed focus-visible:outline-2 focus-visible:outline-primary md:mx-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
+            class="relative -mx-4 -mb-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-[background-color,box-shadow] hover:z-10 hover:bg-primary-fixed hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary md:mx-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
             @click="store.goToId('projetos')"
           >
             {{ t('hero.cta') }}
@@ -85,6 +92,8 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const store = useNavigationStore()
+// Same diagonal as the arrow in HeroRoleCallout.
+useCardsReveal('hero', { from: { x: -28, y: 28 }, replay: 'both' })
 
 const stackRows = [
   [
