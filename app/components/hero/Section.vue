@@ -4,7 +4,7 @@
     class="relative min-h-dvh overflow-hidden md:h-dvh"
   >
     <div class="mx-auto flex min-h-dvh max-w-(--spacing-container-max) flex-col px-5 py-6 md:h-full md:min-h-0 md:px-16 md:py-6">
-      <UIGrid class="min-h-0 flex-1 md:grid-rows-[auto_auto_auto_minmax(0,1fr)_auto]">
+      <UIGrid class="min-h-0 flex-1 grid-rows-[auto_auto_1fr_auto_auto_auto] md:grid-rows-[auto_auto_auto_minmax(0,1fr)_auto]">
         <UILayoutHeader cta />
 
         <UIGridCell class="@container overflow-hidden">
@@ -38,7 +38,7 @@
           :span="7"
           class="flex flex-col gap-6 md:flex-row md:items-end"
         >
-          <div class="flex flex-col gap-3">
+          <div class="hidden flex-col gap-3 md:flex">
             <div
               v-for="(row, index) in stackRows"
               :key="index"
@@ -65,7 +65,7 @@
 
           <button
             type="button"
-            class="relative -mx-4 -mb-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-[background-color,box-shadow] hover:z-10 hover:bg-primary-fixed hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary md:mx-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
+            class="relative -m-4 flex h-16 items-end gap-2 whitespace-nowrap bg-primary p-4 text-body-md font-medium lowercase text-on-primary transition-[background-color,box-shadow] hover:z-10 hover:bg-primary-fixed hover:shadow-glow-primary-strong focus-visible:outline-2 focus-visible:outline-primary md:m-0 md:-mb-(--spacing-cell) md:-mr-(--spacing-cell) md:ml-auto md:h-24 md:w-44 md:self-end"
             @click="store.goToId('projetos')"
           >
             {{ t('hero.cta') }}
@@ -92,7 +92,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const store = useNavigationStore()
-// Same diagonal as the arrow in HeroRoleCallout.
+
 useCardsReveal('hero', { from: { x: -28, y: 28 }, replay: 'both' })
 
 const stackRows = [
