@@ -1,3 +1,5 @@
+import { icons, uiIcons } from './app/utils/icons'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxtjs/i18n'],
@@ -71,6 +73,20 @@ export default defineNuxtConfig({
       cookieKey: 'i18n_redirected',
       redirectOn: 'root',
       fallbackLocale: 'en'
+    }
+  },
+
+  // Bundle every icon from app/utils/icons.ts. Without this they are fetched
+  // from /api/_nuxt_icon during SSR, which always fails here: @nuxt/icon uses
+  // `useRequestFetch().native`, undefined on Nitro's per-request $fetch. The
+  // page would then log "[Icon] failed to load icon" and render without icons
+  // until the client fetched them.
+  icon: {
+    clientBundle: {
+      icons: [
+        ...Object.values(icons).map(({ icon }) => icon),
+        ...Object.values(uiIcons)
+      ]
     }
   }
 })

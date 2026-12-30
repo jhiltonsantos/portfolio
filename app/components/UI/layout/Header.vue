@@ -45,7 +45,7 @@
     >
       {{ t('nav.contact') }}
       <UIcon
-        name="i-lucide-arrow-up-right"
+        :name="uiIcons.arrowUpRight"
         class="size-5"
       />
     </button>
@@ -57,7 +57,7 @@
         :ui="{ item: 'lowercase' }"
       >
         <UButton
-          icon="i-lucide-menu"
+          :icon="uiIcons.menu"
           color="neutral"
           variant="ghost"
           :aria-label="t('nav.menu')"
@@ -92,8 +92,8 @@ const links = computed(() => [
 const desktopLinks = computed(() => links.value.filter(link => link.id !== 'contato'))
 
 const socials = [
-  { name: 'LinkedIn', icon: 'i-simple-icons-linkedin', href: 'https://www.linkedin.com' },
-  { name: 'GitHub', icon: 'i-simple-icons-github', href: 'https://github.com/jhiltonsantos' }
+  { ...icons.linkedin, href: 'https://www.linkedin.com' },
+  { ...icons.github, href: 'https://github.com/jhiltonsantos' }
 ]
 
 const menuItems = computed(() => [

@@ -26,7 +26,7 @@
           class="flex aspect-video w-full items-center justify-center bg-surface-container-high text-on-surface-variant"
         >
           <UIcon
-            name="i-lucide-image"
+            :name="uiIcons.image"
             class="size-8"
           />
         </div>

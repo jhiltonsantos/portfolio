@@ -63,7 +63,7 @@
           >
             {{ t('hero.cta') }}
             <UIcon
-              name="i-lucide-arrow-up-right"
+              :name="uiIcons.arrowUpRight"
               class="size-5"
             />
           </button>
@@ -88,24 +88,24 @@ const store = useNavigationStore()
 
 const stackRows = [
   [
-    { name: 'JavaScript', icon: 'i-simple-icons-javascript' },
-    { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-    { name: 'React', icon: 'i-simple-icons-react' },
-    { name: 'Next.js', icon: 'i-simple-icons-nextdotjs' },
-    { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
-    { name: 'Nuxt', icon: 'i-simple-icons-nuxt' },
-    { name: 'Angular', icon: 'i-simple-icons-angular' },
-    { name: 'Node.js', icon: 'i-simple-icons-nodedotjs' }
+    icons.javascript,
+    icons.typescript,
+    icons.react,
+    icons.nextjs,
+    icons.vue,
+    icons.nuxt,
+    icons.angular,
+    icons.nodejs
   ],
   [
-    { name: 'Python', icon: 'i-simple-icons-python' },
-    { name: 'FastAPI', icon: 'i-simple-icons-fastapi' },
-    { name: 'Django', icon: 'i-simple-icons-django' },
-    { name: 'Java', icon: 'i-simple-icons-openjdk' },
-    { name: 'Kotlin', icon: 'i-simple-icons-kotlin' },
-    { name: 'Docker', icon: 'i-simple-icons-docker' },
-    { name: 'Kubernetes', icon: 'i-simple-icons-kubernetes' },
-    { name: 'AWS', icon: 'i-simple-icons-amazonwebservices' }
+    icons.python,
+    icons.fastapi,
+    icons.django,
+    icons.java,
+    icons.kotlin,
+    icons.docker,
+    icons.kubernetes,
+    icons.aws
   ]
 ]
 </script>

@@ -58,7 +58,7 @@
                   class="flex aspect-video w-full items-center justify-center bg-surface-container text-on-surface-variant"
                 >
                   <UIcon
-                    name="i-lucide-image"
+                    :name="uiIcons.image"
                     class="size-8"
                   />
                 </div>
@@ -108,7 +108,7 @@
             >
               {{ t('projects.viewProject') }}
               <UIcon
-                name="i-lucide-arrow-up-right"
+                :name="uiIcons.arrowUpRight"
                 class="size-5"
               />
             </a>
@@ -127,12 +127,12 @@
               class="flex items-center justify-between gap-2 p-4 text-body-md lowercase text-primary focus-visible:outline-2 focus-visible:outline-primary md:p-(--spacing-cell)"
             >
               <UIcon
-                name="i-simple-icons-github"
+                :name="icons.github.icon"
                 class="size-5"
               />
               github
               <UIcon
-                name="i-lucide-arrow-up-right"
+                :name="uiIcons.arrowUpRight"
                 class="size-5"
               />
             </a>
@@ -151,7 +151,7 @@
           >
 
           <UButton
-            icon="i-lucide-x"
+            :icon="uiIcons.close"
             :aria-label="t('projects.lightbox.close')"
             variant="ghost"
             color="neutral"
@@ -162,7 +162,7 @@
 
           <template v-if="images.length > 1">
             <UButton
-              icon="i-lucide-chevron-left"
+              :icon="uiIcons.chevronLeft"
               :aria-label="t('projects.lightbox.previous')"
               variant="ghost"
               color="neutral"
@@ -171,7 +171,7 @@
               @click="prevLightboxImage"
             />
             <UButton
-              icon="i-lucide-chevron-right"
+              :icon="uiIcons.chevronRight"
               :aria-label="t('projects.lightbox.next')"
               variant="ghost"
               color="neutral"

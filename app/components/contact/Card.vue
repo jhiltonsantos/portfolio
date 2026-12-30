@@ -25,7 +25,7 @@
 
         <div class="flex items-center p-4 md:px-(--spacing-cell)">
           <UButton
-            icon="i-lucide-copy"
+            :icon="uiIcons.copy"
             variant="ghost"
             color="neutral"
             size="lg"
@@ -60,9 +60,9 @@ const toast = useToast()
 async function copyValue(value: string) {
   try {
     await navigator.clipboard.writeText(value)
-    toast.add({ title: t('contact.copied'), icon: 'i-lucide-check', color: 'success' })
+    toast.add({ title: t('contact.copied'), icon: uiIcons.check, color: 'success' })
   } catch {
-    toast.add({ title: t('contact.copyError'), icon: 'i-lucide-x', color: 'error' })
+    toast.add({ title: t('contact.copyError'), icon: uiIcons.close, color: 'error' })
   }
 }
 </script>

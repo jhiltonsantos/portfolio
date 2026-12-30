@@ -78,11 +78,11 @@ const { t } = useI18n()
 useSectionHeaderReveal('contato')
 
 const contacts = computed<ContactEntry[]>(() => [
-  { label: t('contact.emailLabel'), value: 'jhilton930@gmail.com', href: 'mailto:jhilton930@gmail.com', icon: 'i-lucide-mail', external: false },
-  { label: 'GitHub', value: 'github.com/jhiltonsantos', href: 'https://github.com/jhiltonsantos', icon: 'i-simple-icons-github', external: true },
-  { label: 'LinkedIn', value: 'linkedin.com/in/hiltonsantos9', href: 'https://linkedin.com/in/hiltonsantos9', icon: 'i-simple-icons-linkedin', external: true },
-  { label: 'Substack', value: 'hiltonsantos.substack.com', href: 'https://hiltonsantos.substack.com/', icon: 'i-simple-icons-substack', external: true },
-  { label: 'Instagram', value: 'instagram.com/hilton_santtos', href: 'https://www.instagram.com/hilton_santtos/', icon: 'i-simple-icons-instagram', external: true }
+  { label: t('contact.emailLabel'), value: 'jhilton930@gmail.com', href: 'mailto:jhilton930@gmail.com', icon: uiIcons.mail, external: false },
+  { label: 'GitHub', value: 'github.com/jhiltonsantos', href: 'https://github.com/jhiltonsantos', icon: icons.github.icon, external: true },
+  { label: 'LinkedIn', value: 'linkedin.com/in/hiltonsantos9', href: 'https://linkedin.com/in/hiltonsantos9', icon: icons.linkedin.icon, external: true },
+  { label: 'Substack', value: 'hiltonsantos.substack.com', href: 'https://hiltonsantos.substack.com/', icon: icons.substack.icon, external: true },
+  { label: 'Instagram', value: 'instagram.com/hilton_santtos', href: 'https://www.instagram.com/hilton_santtos/', icon: icons.instagram.icon, external: true }
 ])
 
 const store = useNavigationStore()

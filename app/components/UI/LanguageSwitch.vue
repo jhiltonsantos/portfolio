@@ -23,7 +23,7 @@
 const { locale, setLocale } = useI18n()
 
 const options = [
-  { code: 'en' as const, label: 'English', icon: 'i-flagpack-us' },
-  { code: 'pt' as const, label: 'Português', icon: 'i-flagpack-br' }
+  { code: 'en' as const, label: 'English', icon: uiIcons.flagUs },
+  { code: 'pt' as const, label: 'Português', icon: uiIcons.flagBr }
 ]
 </script>
