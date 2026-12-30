@@ -23,11 +23,11 @@
     "items": [
       {
         "role": "Desenvolvedor Fullstack",
-        "description": "Desenvolvo aplicações completas com Kotlin, Quarkus e Angular, voltadas para os clientes do Grupo Portfolio."
+        "description": "Atuação dentro da Unifor (Universidade de Fortaleza), cliente do Grupo Portfolio, no desenvolvimento de sistemas corporativos com front-end em Angular + PrimeNG e back-end em Kotlin/Java com Quarkus integrado a banco Oracle."
       },
       {
         "role": "Desenvolvedor Fullstack",
-        "description": "Desenvolvo plataformas de ensino corporativo e integrações LMS. Atuo no desenvolvimento de APIs e arquiteturas serverless com AWS para processamento assíncrono e recursos de IA, além da evolução do front-end com Nuxt 3 e Vue.js focando em alta performance e SEO."
+        "description": "Desenvolvi plataformas de ensino corporativo e integrações LMS. Atuo no desenvolvimento de APIs e arquiteturas serverless com AWS para processamento assíncrono e recursos de IA, além da evolução do front-end com Nuxt 3 e Vue.js focando em alta performance e SEO."
       },
       {
         "role": "Desenvolvedor Frontend",

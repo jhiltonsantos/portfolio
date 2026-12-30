@@ -59,7 +59,7 @@ const experienceMeta: ExperienceMeta[] = [
   {
     company: 'Grupo Portfolio',
     period: '2026 — Presente',
-    tags: [icons.kotlin, icons.quarkus, icons.angular]
+    tags: [icons.kotlin, icons.java, icons.quarkus, icons.angular, icons.oracle]
   },
   {
     company: 'Defsafe/Skill5',

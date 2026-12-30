@@ -82,6 +82,8 @@ export default defineNuxtConfig({
   // page would then log "[Icon] failed to load icon" and render without icons
   // until the client fetched them.
   icon: {
+    // SVGs in app/assets/icons are available as `i-custom:<file name>`.
+    customCollections: [{ prefix: 'custom', dir: './app/assets/icons' }],
     clientBundle: {
       icons: [
         ...Object.values(icons).map(({ icon }) => icon),
